@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06130e">
+<title>Monet Garden | Coffee & More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020906;--bg2:#040e09;--panel:#07140d;--panel2:#091a10;--gold:#c5aa72;--gold2:#e0cc9e;--gold3:#8e774b;--cream:#f3eee3;--muted:#aaa99b;--line:rgba(197,170,114,.25);--red:#b66d61}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#0b1b11 0,transparent 48%),linear-gradient(135deg,#010503,#030b06 55%,#010503);color:var(--cream);font-family:Manrope, sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.site-head{height:84px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);background:rgba(2,8,5,.82);backdrop-filter:blur(12px);position:relative;z-index:2}.logo{font:600 29px/ .9 "Cormorant Garamond",serif;letter-spacing:3px;color:var(--gold2)}.logo small{display:block;text-align:center;font:500 9px Manrope,sans-serif;letter-spacing:5px;margin-top:8px;color:#d4c7a8}.head-note{font-size:9px;letter-spacing:3px;color:var(--gold3);text-transform:uppercase}
+main{width:min(1040px,calc(100% - 36px));margin:auto}.screen{display:none;animation:rise .38s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.welcome{min-height:calc(100svh - 84px);display:grid;place-items:center;text-align:center;padding:60px 0}.welcome-inner{max-width:700px}.monogram{width:64px;height:64px;border:1px solid var(--gold3);border-radius:50%;display:grid;place-items:center;margin:0 auto 27px;color:var(--gold2);font:italic 34px "Cormorant Garamond",serif;box-shadow:0 0 0 7px rgba(197,170,114,.045)}.overline{color:var(--gold);font-size:9px;letter-spacing:5px;text-transform:uppercase}.welcome h1{font:500 clamp(62px,11vw,112px)/.78 "Cormorant Garamond",serif;letter-spacing:5px;color:var(--gold2);margin:27px 0 20px;text-shadow:0 8px 35px #000}.welcome h1 span{display:block;margin-top:15px}.welcome .sub{font:500 11px Manrope,sans-serif;letter-spacing:8px;color:#d4c8ad}.welcome p{font:400 13px/2 Manrope,sans-serif;color:#b8b5a8;max-width:440px;margin:30px auto 32px}.gold-btn{background:linear-gradient(120deg,#ddc99b,#b99b61);border:1px solid #e2cea0;color:#182017;padding:15px 27px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:.25s;box-shadow:0 9px 28px #0005}.gold-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.welcome-foot{margin-top:58px;color:#796a4a;font-size:9px;letter-spacing:4px}
+.heading{text-align:center;padding:53px 0 30px}.heading .overline{font-size:9px}.heading h2{font:500 clamp(39px,6vw,54px) "Cormorant Garamond",serif;color:var(--gold2);margin:8px 0}.heading p{font-size:12px;color:var(--muted);margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:65px}.cat-card{min-height:138px;text-align:left;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(8,25,15,.98),rgba(2,9,5,.99));padding:22px 24px;color:var(--cream);transition:.25s}.cat-card:before{content:"";position:absolute;width:140px;height:140px;border:1px solid #c5aa721b;border-radius:50%;right:-56px;bottom:-82px;box-shadow:0 0 0 15px #c5aa7208,0 0 0 31px #c5aa7206}.cat-card:hover{border-color:var(--gold);transform:translateY(-3px);background:linear-gradient(135deg,#0b2113,#030a06)}.cat-icon{display:block;color:var(--gold);font-size:19px;margin-bottom:12px}.cat-name{display:block;font:600 28px "Cormorant Garamond",serif;color:var(--gold2)}.cat-count{display:block;color:#969384;font-size:9px;letter-spacing:2px;margin-top:5px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:35px 0 20px}.back{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:10px 14px;font-size:11px;letter-spacing:.5px}.back:hover{border-color:var(--gold)}.current-title{font:600 36px "Cormorant Garamond",serif;color:var(--gold2);margin:0}.product-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:10px 0 70px;border:0}
+.product-card{min-width:0;overflow:hidden;border:1px solid rgba(197,170,114,.24);background:linear-gradient(160deg,#0a170e,#030805);transition:transform .28s,border-color .28s,box-shadow .28s}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(224,204,158,.72);box-shadow:0 16px 35px #0008}
+.product-photo{height:190px;position:relative;overflow:hidden;background:#08140c}
+.product-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s;filter:saturate(.82) brightness(.82)}
+.product-card:hover .product-photo img{transform:scale(1.055);filter:saturate(.95) brightness(.95)}
+.product-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(2,8,5,.62))}
+.product-info{padding:15px 15px 16px}
+.product-name{font:600 21px/1.08 "Cormorant Garamond",serif;color:#eee6d5;min-height:44px}
+.product-sub{font-size:9px;color:#8f907f;margin-top:6px}
+.price-set{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-top:13px}
+.price{min-width:0;flex:1;text-align:center;padding:7px 5px;border:1px solid #c5aa7240;background:rgba(197,170,114,.07);color:var(--gold2);font-size:10px;font-weight:700}
+.price small{display:block;font-size:8px;color:#a99a79;font-weight:500;margin-bottom:3px}
+.single{min-width:0;flex:0 1 auto;padding:8px 13px}
+@media(max-width:760px){.product-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-photo{height:165px}.product-info{padding:12px}.product-name{font-size:19px;min-height:42px}}
+@media(max-width:370px){.product-list{gap:8px}.product-photo{height:135px}.product-info{padding:10px}.product-name{font-size:17px}.price{font-size:9px;padding:6px 3px}}
+.foot{border-top:1px solid var(--line);text-align:center;padding:25px 0 34px;color:#746f61;font-size:9px;letter-spacing:3px}.foot strong{display:block;font:600 23px "Cormorant Garamond",serif;color:var(--gold3);letter-spacing:2px;margin-bottom:4px}
+/* admin */
+.admin-wrap{max-width:900px;margin:0 auto;padding:36px 0 70px}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.admin-top h2{font:600 39px "Cormorant Garamond",serif;color:var(--gold2);margin:0}.admin-panel{background:linear-gradient(145deg,#09170e,#030a06);border:1px solid var(--line);padding:24px;margin-bottom:18px}.admin-panel h3{font:600 25px "Cormorant Garamond",serif;color:var(--gold2);margin:0 0 18px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:10px;color:#b9ad91;letter-spacing:1px}.field input,.field select{width:100%;background:#06140d;border:1px solid var(--line);padding:12px;color:var(--cream);outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.small-btn{border:1px solid var(--gold3);background:#c5aa7215;color:var(--gold2);padding:10px 14px;font-size:10px;letter-spacing:1px}.small-btn.primary{background:var(--gold);color:#152016;border-color:var(--gold);font-weight:700}.small-btn.danger{border-color:#96594f;color:#e0a49a}.admin-list{display:grid;gap:8px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #c5aa721c;background:#07170f}.admin-row strong{font-size:12px}.admin-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.login-card{max-width:420px;margin:80px auto;background:linear-gradient(145deg,#09170e,#030a06);border:1px solid var(--line);padding:30px}.login-card h2{text-align:center;font:600 36px "Cormorant Garamond",serif;color:var(--gold2);margin:0 0 8px}.login-card p{text-align:center;color:var(--muted);font-size:11px;margin:0 0 25px}.login-card .field{margin-bottom:14px}.notice{font-size:10px;line-height:1.7;color:#c7b994;margin-top:14px}.empty{padding:30px 0;color:var(--muted);font-size:12px}
+@media(max-width:560px){.site-head{height:74px;padding:0 17px}.logo{font-size:24px}.head-note{font-size:8px;letter-spacing:1px}.welcome{min-height:calc(100svh - 74px)}main{width:calc(100% - 26px)}.category-grid{gap:9px}.cat-card{min-height:123px;padding:16px 14px}.cat-name{font-size:24px}.product{align-items:flex-start}.product-name{max-width:45%;line-height:1.6}.price{min-width:59px;padding:7px 5px;font-size:10px}.field-grid{grid-template-columns:1fr}.admin-panel{padding:17px}.admin-row{align-items:flex-start;flex-direction:column}.toolbar{padding-top:25px}.current-title{font-size:30px}}
+@media(max-width:365px){.product{flex-direction:column;gap:9px}.product-name{max-width:100%}.price-set{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="logo">MONET GARDEN<small>COFFEE &amp; MORE</small></div>
+  <div class="head-note">A refined coffee experience</div>
+</header>
+<main>
+  <section id="welcome" class="screen active">
+    <div class="welcome"><div class="welcome-inner">
+      <div class="monogram">M</div><div class="overline">A moment of elegance</div>
+      <h1>MONET<span>GARDEN</span></h1><div class="sub">COFFEE &amp; MORE</div>
+      <p>Özenle seçilmiş lezzetler, keyifli anlar ve size özel bir deneyim.<br>Monet Garden'a hoş geldiniz.</p>
+      <button class="gold-btn" id="enterMenu">Menüyü Görüntüle&nbsp; →</button>
+      <div class="welcome-foot">GOOD TASTE · BEAUTIFUL MOMENTS</div>
+    </div></div>
+  </section>
+  <section id="categories" class="screen">
+    <div class="heading"><div class="overline">Monet Garden Experience</div><h2>Menümüz</h2><p>Keşfetmek istediğiniz kategoriyi seçin.</p></div>
+    <div id="categoryGrid" class="category-grid"></div>
+  </section>
+  <section id="products" class="screen">
+    <div class="toolbar"><button class="back" id="backCategories">← Kategoriler</button><h2 id="categoryTitle" class="current-title"></h2></div>
+    <div id="productList" class="product-list"></div>
+  </section>
+  <section id="admin" class="screen">
+    <div id="loginView" class="login-card">
+      <div class="overline" style="text-align:center">Monet Garden · Management</div><h2>Yönetici Girişi</h2><p>Menü yönetim paneline erişmek için giriş yapın.</p>
+      <div class="field"><label for="loginUser">KULLANICI ADI</label><input id="loginUser" autocomplete="username" placeholder="Kullanıcı adınız"></div>
+      <div class="field"><label for="loginPass">ŞİFRE</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Şifreniz"></div>
+      <button class="gold-btn" id="loginButton" style="width:100%">Panele Giriş Yap</button><div id="loginError" class="notice" role="alert"></div>
+      <div class="notice">İlk kurulum girişi: <b>admin</b> / <b>Monet2026!</b><br>Giriş yaptıktan sonra şifrenizi değiştirin.</div>
+    </div>
+    <div id="adminView" class="admin-wrap hidden">
+      <div class="admin-top"><div><div class="overline">Monet Garden</div><h2>Yönetim Paneli</h2></div><button class="small-btn" id="logoutButton">Çıkış Yap</button></div>
+      <div class="admin-panel">
+        <h3>Ürün Ekle / Düzenle</h3>
+        <div class="field-grid">
+          <div class="field"><label>KATEGORİ</label><select id="editCategory"></select></div>
+          <div class="field"><label>ÜRÜN ADI</label><input id="editName" placeholder="Örn. Caramel Latte"></div>
+          <div class="field"><label>FİYAT (TEK FİYATLI ÜRÜN)</label><input id="editPrice" type="number" min="0" placeholder="190"></div>
+          <div class="field"><label>KÜÇÜK FİYATI (İSTEĞE BAĞLI)</label><input id="editSmall" type="number" min="0" placeholder="150"></div>
+          <div class="field"><label>ORTA FİYATI (İSTEĞE BAĞLI)</label><input id="editMedium" type="number" min="0" placeholder="170"></div>
+          <div class="field"><label>BÜYÜK FİYATI (İSTEĞE BAĞLI)</label><input id="editLarge" type="number" min="0" placeholder="190"></div>
+        </div>
+        <div class="admin-actions"><button class="small-btn primary" id="saveProduct">Ürünü Kaydet</button><button class="small-btn" id="clearForm">Formu Temizle</button></div>
+        <div class="notice">Boyutlu ürünlerde küçük / orta / büyük fiyatlarını doldurun. Tek fiyatlı ürünlerde yalnızca tek fiyat alanını kullanın. Değişiklikler bu tarayıcıda saklanır.</div>
+      </div>
+      <div class="admin-panel">
+        <h3>Menüdeki Ürünler</h3>
+        <div class="field" style="margin-bottom:14px"><label>KATEGORİYE GÖRE FİLTRELE</label><select id="filterCategory"></select></div>
+        <div id="adminProductList" class="admin-list"></div>
+      </div>
+      <div class="admin-panel">
+        <h3>Güvenlik Ayarları</h3>
+        <div class="field-grid"><div class="field"><label>YENİ KULLANICI ADI</label><input id="newUsername" placeholder="Yeni kullanıcı adı"></div><div class="field"><label>YENİ ŞİFRE</label><input id="newPassword" type="password" placeholder="En az 8 karakter"></div></div>
+        <div class="admin-actions"><button class="small-btn primary" id="changeCredentials">Giriş Bilgilerini Güncelle</button></div>
+        <div class="notice">Bu tek dosyalı demo sürümünde giriş bilgileri ve menü verileri tarayıcıda tutulur. Gerçek yayında güvenli yönetici girişi için sunucu taraflı kullanıcı doğrulaması ve veritabanı kurulmalıdır.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><strong>MONET GARDEN</strong>COFFEE &amp; MORE · GOOD TASTE, BEAUTIFUL MOMENTS</footer>
+<script>
+const starterMenu = [
+ {name:"Espresso and More",icon:"☕",products:[
+  {name:"Espresso",prices:[["Küçük",110],["Büyük",130]]},
+  {name:"Espresso Macchiato",prices:[["Küçük",130],["Orta",150],["Büyük",170]]},
+  {name:"Espresso Con Panna",prices:[["Küçük",120],["Büyük",140]]},
+  {name:"Türk Kahvesi",prices:[["Küçük",120],["Büyük",140]]},{name:"Menengiç",prices:[["Küçük",120],["Büyük",140]]},
+  {name:"Dibek",prices:[["Küçük",120],["Büyük",140]]},{name:"Damla Sakızlı Türk Kahvesi",prices:[["Küçük",120],["Büyük",140]]},
+  {name:"Filtre Kahve",prices:[["Küçük",150],["Orta",170],["Büyük",190]]},{name:"Americano",prices:[["Küçük",170],["Orta",190],["Büyük",210]]},
+  {name:"Cortado",prices:[["Küçük",140]]},{name:"Flat White",prices:[["Küçük",140],["Orta",180],["Büyük",200]]},
+  {name:"Cappuccino",prices:[["Küçük",150],["Orta",170],["Büyük",190]]},{name:"Coffee Latte",prices:[["Küçük",150],["Orta",170],["Büyük",190]]},
+  {name:"White Chocolate Mocha",prices:[["Küçük",160],["Orta",180],["Büyük",200]]},{name:"Coffee Mocha",prices:[["Küçük",160],["Orta",180],["Büyük",200]]},
+  {name:"Caramel Macchiato",prices:[["Küçük",160],["Orta",180],["Büyük",200]]},{name:"Latte Macchiato",prices:[["Küçük",160],["Orta",180],["Büyük",200]]},
+  {name:"Toffee Nut Latte",prices:[["Küçük",160],["Orta",180],["Büyük",200]]},{name:"Hazelnut Latte",prices:[["Küçük",160],["Orta",180],["Büyük",200]]}
+ ]},
+ {name:"Cold Coffee",icon:"❄",products:[
+  ["Iced Latte",180],["Iced Caramel Latte",190],["Iced Vanilla Latte",190],["Iced Toffee Nut Latte",190],["Iced Choco Latte",190],["Iced Coco Nut Latte",190],["Iced American",190],["Iced Mocha",190],["Iced White Mocha",180],["Frappe",190],["Frappe Caramel",190],["Frappe Vanilla",190],["Frappe Strawberry",190]
+ ].map(([name,price])=>({name,price}))},
+ {name:"Frozen",icon:"❄",products:[["Green Apple Frozen",190],["Blueberry Frozen",190],["Blackberry Frozen",190],["Strawberry Frozen",190],["Passion Fruit Frozen",190],["Lime Frozen",190]].map(([name,price])=>({name,price}))},
+ {name:"Mocktail",icon:"✧",products:[["Virgin Mojito",180],["Cool Lime",180],["Berry Hibiscus",180],["Mint Fresh",180],["Lime Splash",180],["Blackberry Bliss",180],["Melon Breeze",180]].map(([name,price])=>({name,price}))},
+ {name:"Çay Çeşitleri",icon:"♨",products:[["Kış Çayı (Winter Tea)",180],["Nane Limon (Mint & Lemon)",180],["Kuşburnu (Rosehip Tea)",180],["Papatya Çayı (Chamomile Tea)",180],["Elma Tarçın (Apple & Cinnamon Tea)",180],["Monet Garden Çayı",190]].map(([name,price])=>({name,price}))},
+ {name:"Hot Drinks",icon:"☕",products:[{name:"Chai Tea Latte",prices:[["Küçük",170],["Büyük",190]]},{name:"Sıcak Çikolata",prices:[["Küçük",160],["Büyük",180]]},{name:"Sıcak Beyaz Çikolata",prices:[["Küçük",160],["Büyük",180]]},{name:"Salep",prices:[["Küçük",160],["Büyük",180]]}]},
+ {name:"Extra",icon:"＋",products:[["Nargile",600],["Espresso Shot",30],["Şurup",20],["Krema",20],["Çay",30],["Fincan Çay",60]].map(([name,price])=>({name,price}))}
+];
+
+const productPhotos = {
+ "Espresso and More": [
+  "photo-1511920170033-f8396924c348","photo-1495474472287-4d71bcdd2085","photo-1509042239860-f550ce710b93",
+  "photo-1442512595331-e89e73853f31","photo-1461023058943-07fcbe16d735","photo-1517701604599-bb29b565090c"
+ ],
+ "Cold Coffee": [
+  "photo-1461023058943-07fcbe16d735","photo-1517701604599-bb29b565090c","photo-1467232004584-a241de8bcf5d",
+  "photo-1517701550927-30cf4ba1dba5","photo-1517701604599-bb29b565090c","photo-1498804103079-a6351b050096"
+ ],
+ "Frozen": [
+  "photo-1572490122747-3968b75cc699","photo-1546173159-315724a31696","photo-1513558161293-cdeb765ede7c",
+  "photo-1505252585461-04db1eb84625","photo-1544145945-f90425340c7e","photo-1515003197210-e0cd7184f8b5"
+ ],
+ "Mocktail": [
+  "photo-1544145945-f90425340c7e","photo-1551024709-8f23befc6f87","photo-1513558161293-cdeb765ede7c",
+  "photo-1515003197210-e0cd7184f8b5","photo-1536935338788846bb9981813","photo-1546173159-315724a31696"
+ ],
+ "Çay Çeşitleri": [
+  "photo-1544787219-7f47ccb76574","photo-1517578239113-b03992dcdd25","photo-1542728928-1413d1894ed1",
+  "photo-1576092768241-dec231879fc3","photo-1547592180-85f173990554","photo-1544787219-7f47ccb76574"
+ ],
+ "Hot Drinks": [
+  "photo-1570968915860-54d5c301fa9f","photo-1572442388796-11668a67e53d","photo-1517701604599-bb29b565090c",
+  "photo-1570968915860-54d5c301fa9f"
+ ],
+ "Extra": [
+  "photo-1495474472287-4d71bcdd2085","photo-1509042239860-f550ce710b93","photo-1511920170033-f8396924c348",
+  "photo-1498804103079-a6351b050096","photo-1544787219-7f47ccb76574","photo-1517578239113-b03992dcdd25"
+ ]
+};
+function photoFor(categoryName, index) {
+ const list = productPhotos[categoryName] || productPhotos["Espresso and More"];
+ const id = list[index % list.length];
+ return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+}
+
+const STORAGE_KEY="monetGardenMenu_v2";
+let menu=loadMenu(), editing=null;
+function loadMenu(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(v)&&v.length?v:structuredClone(starterMenu)}catch(e){return JSON.parse(JSON.stringify(starterMenu))}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(menu))}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+function renderCategories(){document.getElementById("categoryGrid").innerHTML=menu.map((c,i)=>`<button class="cat-card" data-category="${i}"><span class="cat-icon">${c.icon||"✧"}</span><span class="cat-name">${escapeHTML(c.name)}</span><span class="cat-count">${c.products.length} LEZZET</span></button>`).join("")}
+function renderProducts(i){
+ const c=menu[i];if(!c)return;
+ document.getElementById("categoryTitle").textContent=c.name;
+ document.getElementById("productList").innerHTML=c.products.length?c.products.map((p,pi)=>{
+  const prices=p.prices?.length?p.prices.map(([s,v])=>`<div class="price"><small>${escapeHTML(s)}</small>${v} TL</div>`).join(""):`<div class="price single">${p.price} TL</div>`;
+  const photo=photoFor(c.name,pi);
+  return `<article class="product-card"><div class="product-photo"><img src="${photo}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'"></div><div class="product-info"><div class="product-name">${escapeHTML(p.name)}</div><div class="price-set">${prices}</div></div></article>`;
+ }).join(""):`<div class="empty">Bu kategoride henüz ürün bulunmuyor.</div>`;
+ show("products")
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("enterMenu").addEventListener("click",()=>{renderCategories();show("categories")});
+document.getElementById("backCategories").addEventListener("click",()=>{renderCategories();show("categories")});
+document.getElementById("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)renderProducts(Number(b.dataset.category))});
+function isAdminPath(){return location.pathname.replace(/\/+$/,"").endsWith("/admin")||location.hash==="#admin"}
+function route(){if(isAdminPath()){show("admin");checkLoginView()}else if(location.hash==="#menu"){renderCategories();show("categories")}else show("welcome")}
+window.addEventListener("hashchange",route);
+function getCreds(){try{return JSON.parse(localStorage.getItem("monetGardenCreds"))||{user:"admin",pass:"Monet2026!"}}catch(e){return {user:"admin",pass:"Monet2026!"}}}
+function checkLoginView(){const logged=sessionStorage.getItem("monetAdminLogged")==="yes";document.getElementById("loginView").classList.toggle("hidden",logged);document.getElementById("adminView").classList.toggle("hidden",!logged);if(logged)renderAdmin()}
+document.getElementById("loginButton").addEventListener("click",()=>{const c=getCreds();if(document.getElementById("loginUser").value===c.user&&document.getElementById("loginPass").value===c.pass){sessionStorage.setItem("monetAdminLogged","yes");document.getElementById("loginError").textContent="";checkLoginView()}else document.getElementById("loginError").textContent="Kullanıcı adı veya şifre hatalı."});
+document.getElementById("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("loginButton").click()});
+document.getElementById("logoutButton").addEventListener("click",()=>{sessionStorage.removeItem("monetAdminLogged");checkLoginView()});
+function fillCategorySelects(){const opts=menu.map((c,i)=>`<option value="${i}">${escapeHTML(c.name)}</option>`).join("");document.getElementById("editCategory").innerHTML=opts;document.getElementById("filterCategory").innerHTML='<option value="all">Tüm kategoriler</option>'+opts}
+function renderAdmin(){fillCategorySelects();renderAdminProducts()}
+function renderAdminProducts(){const filter=document.getElementById("filterCategory").value;let rows=[];menu.forEach((c,ci)=>{if(filter!=="all"&&Number(filter)!==ci)return;c.products.forEach((p,pi)=>{const price=p.prices?p.prices.map(x=>`${x[0]} ${x[1]} TL`).join(" · "):`${p.price} TL`;rows.push(`<div class="admin-row"><div><strong>${escapeHTML(p.name)}</strong><small>${escapeHTML(c.name)} · ${price}</small></div><div class="row-actions"><button class="small-btn" data-edit="${ci}:${pi}">Düzenle</button><button class="small-btn danger" data-delete="${ci}:${pi}">Sil</button></div></div>`)})});document.getElementById("adminProductList").innerHTML=rows.join("")||'<div class="empty">Bu kategoride ürün yok.</div>'}
+document.getElementById("filterCategory").addEventListener("change",renderAdminProducts);
+function clearForm(){editing=null;["editName","editPrice","editSmall","editMedium","editLarge"].forEach(id=>document.getElementById(id).value="");document.getElementById("saveProduct").textContent="Ürünü Kaydet"}
+document.getElementById("clearForm").addEventListener("click",clearForm);
+document.getElementById("adminProductList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const [ci,pi]=edit.dataset.edit.split(":").map(Number),p=menu[ci].products[pi];editing={ci,pi};document.getElementById("editCategory").value=ci;document.getElementById("editName").value=p.name;document.getElementById("editPrice").value=p.price??"";const map=Object.fromEntries(p.prices||[]);document.getElementById("editSmall").value=map.Küçük??"";document.getElementById("editMedium").value=map.Orta??"";document.getElementById("editLarge").value=map.Büyük??"";document.getElementById("saveProduct").textContent="Değişiklikleri Kaydet";document.querySelector(".admin-wrap").scrollIntoView({behavior:"smooth"})}if(del){const [ci,pi]=del.dataset.delete.split(":").map(Number);if(confirm("Bu ürünü silmek istediğinize emin misiniz?")){menu[ci].products.splice(pi,1);persist();renderAdminProducts()}}});
+document.getElementById("saveProduct").addEventListener("click",()=>{const name=document.getElementById("editName").value.trim(),ci=Number(document.getElementById("editCategory").value);const raw=[["Küçük",document.getElementById("editSmall").value],["Orta",document.getElementById("editMedium").value],["Büyük",document.getElementById("editLarge").value]].filter(x=>x[1]!=="");const single=document.getElementById("editPrice").value;if(!name){alert("Lütfen ürün adı girin.");return}if(!raw.length&&single===""){alert("Tek fiyat veya en az bir boyut fiyatı girin.");return}const p={name};if(raw.length)p.prices=raw.map(([s,v])=>[s,Number(v)]);else p.price=Number(single);if(editing){menu[editing.ci].products.splice(editing.pi,1);menu[ci].products.push(p)}else menu[ci].products.push(p);persist();clearForm();renderAdmin();alert("Menü güncellendi.")});
+document.getElementById("changeCredentials").addEventListener("click",()=>{const user=document.getElementById("newUsername").value.trim(),pass=document.getElementById("newPassword").value;if(!user||pass.length<8){alert("Kullanıcı adı girin ve en az 8 karakterli bir şifre belirleyin.");return}localStorage.setItem("monetGardenCreds",JSON.stringify({user,pass}));document.getElementById("newUsername").value="";document.getElementById("newPassword").value="";alert("Giriş bilgileriniz güncellendi.")});
+route();
+</script>
+</body>
+</html>
